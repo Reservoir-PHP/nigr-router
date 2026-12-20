@@ -2,28 +2,24 @@
 
 ### Get started
 
-1. Install
+1. install
     ```bash
-    composer require --dev phpunit/phpunit
+    composer require phpunit/phpunit
     ```
-2. Create the 'tests' folder in the root directory and repeat project tree.
-
-3. composer.json
+2. Create the 'tests' folder in the root directory and repeat project tree:
+3. Update composer.json:
     ```json
     {
       "autoload-dev": {
         "psr-4": {
-          "Tests\\": "tests/"
+            "Tests\\": "tests/"
         }
-      }
+      } 
     }
     ```
+4. Create "tests" folder:
 
-4. Create a test class in the "tests" directory.
-
-5. Create the settings file "phpunit.xml" in the root directory.
-
-6. phpunit.xml:
+5. Create the settings file "phpunit.xml" in the root directory:
 
     ```xml
     <phpunit
@@ -39,6 +35,7 @@
         colors="true"
         cacheDirectory="tests/info"
     >
+   
         <testsuites>
             <testsuite name="unit">
                 <directory>tests/unit</directory>
@@ -47,6 +44,7 @@
                 <directory>tests/integration</directory>
             </testsuite>
         </testsuites>
+   
         <source>
             <include>
                 <directory>src</directory>
@@ -57,6 +55,7 @@
                 <directory>tests</directory>
             </exclude>
         </source>
+   
         <coverage>
             <report>
                 <clover outputFile="tests/info/coverage.xml"/>
@@ -64,24 +63,27 @@
                 <text outputFile="php://stdout"/>
             </report>
         </coverage>
+   
         <logging>
             <junit outputFile="tests/info/log/junit.xml"/>
         </logging>
     </phpunit>
     ```
 
-7. For working coverage you need to enable coverage mode:
+6. For working coverage you need to enable coverage mode in the PHP:
     ```php.ini
     xdebug.mode=debug,coverage
     ```
 
-8. ExampleTest.php
+7. ExampleTest.php
     ```php
     class FunctionsTest extends TestCase {}
     ```
 
-9. Start tests:
+8. Start tests:
     ```bash
     vendor/bin/phpunit [tests]
     ```
-10. Auto tests:
+
+9. Setting configuration for tests run in IDE:
+10. Turn on "Toggle Auto-Test" in the

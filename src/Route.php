@@ -6,7 +6,8 @@ class Route
 {
 	private Helpers $helpers;
 	private string $method;
-	private string|array $path;
+	private string $fullPath;
+	private array $path;
 	private array $handler;
 	private string | null $paramName;
 
@@ -15,6 +16,7 @@ class Route
 		$this->helpers = new Helpers();
 		$this->method = strtolower($method);
 		$this->handler = $handler;
+		$this->fullPath = $path;
 
 		list($path, $this->paramName) = $this->helpers->getPathAndParamKeyFromPath($path);
 
@@ -27,6 +29,14 @@ class Route
 	public function getMethod(): string
 	{
 		return $this->method;
+	}
+
+	/**
+	 * @return string
+	 */
+	public function getFullPath(): string
+	{
+		return $this->fullPath;
 	}
 
 	/**

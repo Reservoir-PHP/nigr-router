@@ -19,6 +19,45 @@ class Router
 	 * @return array
 	 * @throws Exception
 	 */
+	public function start(): array
+	{
+		$params = ["param" => null, "query" => $_GET];
+		$url = $this->parseUrl()['path'];
+
+		foreach ($this->routes as $route) {
+			$routePath = $route->getPath();
+			$urlString = implode("/", $url);
+			$routePathString = implode("/", $routePath);
+			$urlIsMatch = str_contains($urlString . "/", $routePathString . "/");
+			$param = array_diff($url, $routePath);
+
+			if (strtolower($route->getMethod()) !== strtolower($this->method)) continue;
+
+			if (!$urlIsMatch) continue;
+
+			if(!empty($param)) {
+				if ($route->getParamName()) {
+					$params["param"][$route->getParamName()] = reset($param);
+				} else {
+					continue;
+				}
+			}
+
+			$controller = $route->getHandler()[0];
+			$action = $route->getHandler()[1];
+
+			return [$controller, $action, $params];
+		}
+
+		$path = implode("/", $url);
+
+		throw new Exception("Route '$path' does not exist!");
+	}
+
+	/**
+	 * @return array
+	 * @throws Exception
+	 */
 	public function run(): array
 	{
 		$params = [];

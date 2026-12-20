@@ -11,30 +11,37 @@
 ## Scheme URI
 
 ```text
-	[method] [protocol]://[host]/[path]?[queryParams]
+	[method] [protocol]://[host]/[path]/[{param}]?[queryParams]
 	---
 	[GET] [https]://[www.example.ru]/
 	[GET] [https]://[www.example.ru]/[test]?[age=20]
-	[GET] [https]://[www.example.ru]/[test/1]?[age=20]
+	[GET] [https]://[www.example.ru]/[test]/[2]?[age=20]
 ```
 
 ## Start router:
 
 ```php
-	$router = new Router();
-	list($controller, $action, $params) = $router->run();
-	...
+use Nigr\Router\Route;
+use Nigr\Router\Router;
+use Nigr\Router\Routes;
+  
+$routes = new Routes();
+$routes->add(new Route("GET", 'auth/login', [AuthController::class, 'login']));
+
+$router = new Router($routes->get());
+list($controller, $action, $params) = $router->run();
+OR
+list($controller, $action, $params) = $router->start();
+
+return (new $controller())->$action($params);
 ```
 
 ## Route structure:
 
 ```php
-$route = ("method" => "", "path" => "", "handler" => ["controller", "action"]);
-
 return [
-	'controller' => $controller, 
-	'action' => $action, 
-	'params' => ['get' => $queryParams, 'post' => $post, 'input' => $input]
+	'controller' => 'ControllerName', 
+	'action' => 'actionName', 
+	'params' => ['param' => 'value', 'query' => ['param' => "value"]]
 ];
-
 ```
