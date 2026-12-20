@@ -21,7 +21,7 @@ class Router
 	 */
 	public function start(): array
 	{
-		$params = ["param" => null, "query" => $_GET];
+		$params = [];
 		$url = $this->parseUrl()['path'];
 
 		foreach ($this->routes as $route) {
@@ -37,11 +37,13 @@ class Router
 
 			if(!empty($param)) {
 				if ($route->getParamName()) {
-					$params["param"][$route->getParamName()] = reset($param);
+					$params[$route->getParamName()] = reset($param);
 				} else {
 					continue;
 				}
 			}
+
+			$params = array_merge($params, $_GET);
 
 			$controller = $route->getHandler()[0];
 			$action = $route->getHandler()[1];
